@@ -1,0 +1,135 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StudyMate AI | Compañero de estudio</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #101827;
+      color: white;
+      text-align: center;
+    }
+
+    header {
+      padding: 25px;
+      background: #17243a;
+    }
+
+    header h1 {
+      color: #75e0bd;
+    }
+
+    main {
+      max-width: 650px;
+      margin: 40px auto;
+      padding: 20px;
+    }
+
+    .card {
+      background: #1d2b42;
+      padding: 25px;
+      border-radius: 15px;
+      margin: 20px 0;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 13px;
+      margin: 10px 0;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+
+    button {
+      background: #75e0bd;
+      color: #102030;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    li {
+      text-align: left;
+      padding: 10px;
+      background: #293a54;
+      margin: 8px 0;
+      border-radius: 8px;
+    }
+
+    footer {
+      padding: 25px;
+      color: #aab6c8;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>StudyMate AI 📚</h1>
+    <p>Tu compañero de estudio</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>¡Organiza tus estudios!</h2>
+      <p>Agrega tus tareas y mantén tus actividades organizadas.</p>
+      <input id="taskInput" type="text"
+        placeholder="Escribe una tarea...">
+      <button onclick="addTask()">Agregar tarea</button>
+      <ul id="taskList"></ul>
+    </section>
+
+    <section class="card">
+      <h2>Mi espacio de estudio 💡</h2>
+      <p>Escribe una duda o una idea que quieras investigar.</p>
+      <textarea id="notes" rows="4"
+        placeholder="Escribe aquí..."></textarea>
+      <button onclick="saveNotes()">Guardar notas</button>
+      <p id="message"></p>
+    </section>
+  </main>
+
+  <footer>
+    <p>StudyMate AI © 2026</p>
+    <p>Un proyecto educativo creado para estudiantes.</p>
+  </footer>
+
+  <script>
+    function addTask() {
+      const input = document.getElementById("taskInput");
+      const task = input.value.trim();
+
+      if (!task) return;
+
+      const li = document.createElement("li");
+      li.textContent = task + " ✓";
+      li.onclick = () => li.remove();
+
+      document.getElementById("taskList").appendChild(li);
+      input.value = "";
+    }
+
+    function saveNotes() {
+      const notes = document.getElementById("notes").value;
+      localStorage.setItem("studyNotes", notes);
+      document.getElementById("message").textContent =
+        "¡Tus notas se guardaron correctamente!";
+    }
+
+    document.getElementById("notes").value =
+      localStorage.getItem("studyNotes") || "";
+  </script>
+
+</body>
+</html>
